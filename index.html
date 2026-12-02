@@ -5,45 +5,178 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>OmniCore AI</title>
     <script src="https://telegram.org"></script>
-    <script src="https://tailwindcss.com"></script>
-    <link href="https://googleapis.com" rel="stylesheet">
     <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
         body {
-            font-family: 'Inter', sans-serif;
             background-color: #0B0D12;
             color: #F8FAFC;
-            user-select: none;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow: hidden;
         }
-        .glass {
-            background: rgba(26, 29, 38, 0.75);
+        /* Верхняя панель */
+        header {
+            background: rgba(26, 29, 38, 0.85);
             backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 12px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
-        .gradient-btn {
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .logo {
+            width: 32px;
+            height: 32px;
+            border-radius: 10px;
             background: linear-gradient(135deg, #7C3AED 0%, #3B82F6 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 16px;
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(124, 58, 237, 0.35);
+        }
+        .brand-name {
+            font-weight: 700;
+            font-size: 18px;
+            letter-spacing: -0.3px;
+        }
+        .balance-btn {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #fff;
+            padding: 6px 12px;
+            border-radius: 99px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .plus-badge {
+            background: rgba(59, 130, 246, 0.25);
+            color: #60A5FA;
+            padding: 1px 6px;
+            border-radius: 99px;
+            font-size: 12px;
+        }
+        /* Выбор модели */
+        .model-bar {
+            padding: 10px 16px;
+            background: #12141A;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        select {
+            width: 100%;
+            background: #1A1D26;
+            color: #F8FAFC;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 12px;
+            padding: 10px 12px;
+            font-size: 14px;
+            font-weight: 500;
+            outline: none;
+            appearance: none;
+        }
+        /* Окно чата */
+        main {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .msg {
+            padding: 12px 14px;
+            border-radius: 16px;
+            max-width: 85%;
+            font-size: 14px;
+            line-height: 1.45;
+            word-wrap: break-word;
+        }
+        .msg-ai {
+            background: #1A1D26;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-top-left-radius: 4px;
+            color: #E2E8F0;
+            align-self: flex-start;
+        }
+        .msg-user {
+            background: linear-gradient(135deg, #7C3AED 0%, #3B82F6 100%);
+            border-top-right-radius: 4px;
+            color: #FFFFFF;
+            align-self: flex-end;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.25);
+        }
+        /* Поле ввода */
+        footer {
+            padding: 12px 16px;
+            background: rgba(26, 29, 38, 0.9);
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        form {
+            display: flex;
+            gap: 8px;
+        }
+        input {
+            flex: 1;
+            background: #0B0D12;
+            color: #FFFFFF;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 12px;
+            padding: 12px 14px;
+            font-size: 14px;
+            outline: none;
+        }
+        input:focus {
+            border-color: #7C3AED;
+        }
+        .send-btn {
+            background: linear-gradient(135deg, #7C3AED 0%, #3B82F6 100%);
+            border: none;
+            border-radius: 12px;
+            width: 44px;
+            color: #FFFFFF;
+            font-size: 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
     </style>
 </head>
-<body class="flex flex-col h-screen overflow-hidden">
+<body>
 
-    <!-- Верхняя панель: Бренд и Баланс -->
-    <header class="glass px-4 py-3 flex justify-between items-center z-10">
-        <div class="flex items-center gap-2">
-            <div class="w-8 h-8 rounded-xl gradient-btn flex items-center justify-center font-bold text-white shadow-lg">
-                O
-            </div>
-            <span class="font-bold text-lg tracking-tight">OmniCore</span>
+    <header>
+        <div class="brand">
+            <div class="logo">O</div>
+            <span class="brand-name">OmniCore</span>
         </div>
-        <button onclick="openTopUp()" class="glass px-3 py-1.5 rounded-full flex items-center gap-1.5 text-sm font-medium hover:bg-white/10 transition">
-            <span class="text-yellow-400">⚡</span>
+        <button class="balance-btn" onclick="openTopUp()">
+            <span>⚡</span>
             <span id="balance">500</span>
-            <span class="bg-blue-500/20 text-blue-400 px-1.5 rounded-full text-xs ml-1">+</span>
+            <span class="plus-badge">+</span>
         </button>
     </header>
 
-    <!-- Выбор нейросети (Главная фишка агрегатора) -->
-    <div class="px-4 py-2.5 bg-[#12141A] border-b border-white/5">
-        <select id="model-select" class="w-full glass text-sm text-white rounded-xl px-3 py-2.5 outline-none focus:border-purple-500">
+    <div class="model-bar">
+        <select id="model-select">
             <option value="gpt-4o">🟢 GPT-4o (Универсальный • 5 ⚡)</option>
             <option value="claude-3-5-sonnet">🟠 Claude 3.5 Sonnet (Код и тексты • 6 ⚡)</option>
             <option value="gemini-1.5-pro">🔵 Gemini 1.5 Pro (Анализ • 4 ⚡)</option>
@@ -51,28 +184,24 @@
         </select>
     </div>
 
-    <!-- Окно чата -->
-    <main id="chat-box" class="flex-1 overflow-y-auto p-4 space-y-4">
-        <div class="glass p-3.5 rounded-2xl rounded-tl-none max-w-[85%] text-sm leading-relaxed text-slate-200">
+    <main id="chat-box">
+        <div class="msg msg-ai">
             Привет! Я единый центр нейросетей. Выбери нужную модель сверху и задай любой вопрос.
         </div>
     </main>
 
-    <!-- Поле ввода -->
-    <footer class="p-3 glass border-t border-white/10">
-        <form id="chat-form" class="flex gap-2">
-            <input type="text" id="prompt-input" placeholder="Спроси что угодно..." autocomplete="off"
-                class="flex-1 bg-[#0B0D12] text-white text-sm rounded-xl px-4 py-3 border border-white/10 focus:border-purple-500 outline-none">
-            <button type="submit" class="gradient-btn px-4 rounded-xl font-medium text-white flex items-center justify-center active:scale-95 transition">
-                ➤
-            </button>
+    <footer>
+        <form id="chat-form">
+            <input type="text" id="prompt-input" placeholder="Спроси что угодно..." autocomplete="off">
+            <button type="submit" class="send-btn">➤</button>
         </form>
     </footer>
 
     <script>
         const tg = window.Telegram.WebApp;
-        tg.expand(); // Разворачиваем на весь экран
+        tg.expand();
         tg.setHeaderColor('#0B0D12');
+        tg.setBackgroundColor('#0B0D12');
 
         const chatBox = document.getElementById('chat-box');
         const chatForm = document.getElementById('chat-form');
@@ -80,9 +209,7 @@
 
         function addMessage(text, isUser) {
             const div = document.createElement('div');
-            div.className = isUser 
-                ? 'gradient-btn p-3.5 rounded-2xl rounded-tr-none max-w-[85%] ml-auto text-sm text-white shadow-md'
-                : 'glass p-3.5 rounded-2xl rounded-tl-none max-w-[85%] text-sm leading-relaxed text-slate-200 whitespace-pre-wrap';
+            div.className = isUser ? 'msg msg-user' : 'msg msg-ai';
             div.textContent = text;
             chatBox.appendChild(div);
             chatBox.scrollTop = chatBox.scrollHeight;
@@ -93,37 +220,18 @@
             tg.showAlert('Здесь откроется окно пополнения баланса через СБП / ЮKassa!');
         }
 
-        chatForm.addEventListener('submit', async (e) => {
+        chatForm.addEventListener('submit', (e) => {
             e.preventDefault();
             const text = promptInput.value.trim();
             if (!text) return;
 
-            const model = document.getElementById('model-select').value;
             addMessage(text, true);
             promptInput.value = '';
 
-            const loadingMsg = addMessage('Думаю...', false);
-
-            try {
-                const res = await fetch('/api/chat', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        prompt: text,
-                        model: model,
-                        initData: tg.initData // Передаем данные юзера для проверки на сервере
-                    })
-                });
-                const data = await res.json();
-                loadingMsg.textContent = data.reply || data.error;
-                if (data.new_balance !== undefined) {
-                    document.getElementById('balance').textContent = data.new_balance;
-                }
-            } catch (err) {
-                loadingMsg.textContent = 'Ошибка соединения с сервером.';
-            }
+            setTimeout(() => {
+                addMessage('Демо-режим интерфейса: сообщение получено! Осталось подключить сервер.', false);
+            }, 400);
         });
     </script>
 </body>
 </html>
-
