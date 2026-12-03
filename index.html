@@ -3,92 +3,87 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>OmniCore AI</title>
+<title>OmniCore</title>
 <script src="https://telegram.org"></script>
 <style>
-:root{--bg:#090A0F;--card:#131620;--brd:rgba(255,255,255,.08);--grad:linear-gradient(135deg,#7C3AED,#2563EB);--txt:#F8FAFC;--mut:#94A3B8}
+:root{--bg:#111113;--card:#18181B;--h:#222226;--brd:#27272A;--txt:#F4F4F5;--mut:#A1A1AA}
 *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,sans-serif;-webkit-tap-highlight-color:transparent}
-body{background:#050608;color:var(--txt);display:flex;justify-content:center;height:100vh;overflow:hidden}
-.shell{width:100%;max-width:540px;height:100vh;background:var(--bg);display:flex;flex-direction:column;border-x:1px solid var(--brd)}
-header{padding:14px 18px;background:rgba(19,22,32,.9);border-bottom:1px solid var(--brd);display:flex;justify-content:space-between;align-items:center}
-.brand{display:flex;align-items:center;gap:10px}
-.logo{width:34px;height:34px;border-radius:10px;background:var(--grad);display:flex;align-items:center;justify-content:center;font-weight:800}
-.brand h1{font-size:16px}.brand span{font-size:11px;color:#38BDF8}
-.bal{background:rgba(255,255,255,.05);border:1px solid var(--brd);padding:6px 12px;border-radius:99px;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:#fff;cursor:pointer}
-.plus{background:var(--grad);width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+body{background:#09090B;color:var(--txt);display:flex;justify-content:center;height:100vh;overflow:hidden}
+.app{width:100%;max-width:500px;height:100vh;background:var(--bg);display:flex;flex-direction:column;border-x:1px solid var(--brd)}
+header{padding:14px 18px;border-bottom:1px solid var(--brd);display:flex;justify-content:space-between;align-items:center}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px}
+.mark{width:26px;height:26px;border-radius:7px;background:var(--txt);color:var(--bg);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px}
+.bal{background:var(--card);border:1px solid var(--brd);padding:5px 11px;border-radius:8px;display:flex;align-items:center;gap:6px;font-size:13px;color:var(--txt);cursor:pointer}
 .scr{flex:1;overflow-y:auto;display:none;flex-direction:column}.scr.act{display:flex}
-.mbar{padding:10px 18px;background:#0E1017;border-bottom:1px solid var(--brd);display:flex;justify-content:space-between;font-size:13px;cursor:pointer}
-.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#10B981;margin-right:6px}
-.chat{flex:1;padding:18px;display:flex;flex-direction:column;gap:12px;overflow-y:auto}
-.msg{padding:12px 15px;border-radius:16px;max-width:85%;font-size:14px;line-height:1.45}
-.ai{background:var(--card);border:1px solid var(--brd);border-top-left-radius:4px;align-self:flex-start}
-.usr{background:var(--grad);border-top-right-radius:4px;align-self:flex-end}
-.chips{padding:8px 18px;display:flex;gap:8px;overflow-x:auto}.chips::-webkit-scrollbar{display:none}
-.chip{background:var(--card);border:1px solid var(--brd);color:var(--mut);padding:7px 12px;border-radius:99px;font-size:12px;white-space:nowrap;cursor:pointer}
-.inp-area{padding:10px 18px 14px;border-top:1px solid var(--brd)}
-.ibox{display:flex;gap:8px;background:var(--card);border:1px solid var(--brd);border-radius:14px;padding:6px 6px 6px 14px}
-.ibox input{flex:1;background:0;border:0;color:#fff;font-size:14px;outline:0}
-.sbtn{background:var(--grad);border:0;width:36px;height:36px;border-radius:10px;color:#fff;cursor:pointer}
-.pad{padding:18px}.ttl{font-size:18px;font-weight:700;margin-bottom:4px}.sub{font-size:13px;color:var(--mut);margin-bottom:16px}
-.mcard{background:var(--card);border:1px solid var(--brd);border-radius:16px;padding:14px;display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;cursor:pointer}
-.mcard.sel{border-color:#7C3AED;background:rgba(124,58,237,.1)}
-.mleft{display:flex;align-items:center;gap:12px}.mico{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;background:rgba(255,255,255,.05)}
-.mcard h3{font-size:15px}.mcard p{font-size:12px;color:var(--mut)}.cost{background:rgba(255,255,255,.06);padding:5px 10px;border-radius:8px;font-size:12px;font-weight:600;color:#FBBF24}
-.tcard{background:var(--card);border:1px solid var(--brd);border-radius:18px;padding:16px;margin-bottom:12px;position:relative}
-.tcard.pop{border:1.5px solid #7C3AED;background:linear-gradient(180deg,rgba(124,58,237,.15),var(--card))}
-.hit{position:absolute;top:-10px;right:16px;background:var(--grad);font-size:11px;font-weight:700;padding:3px 10px;border-radius:99px}
-.ttop{display:flex;justify-content:space-between;margin-bottom:8px;font-weight:700}.price{color:#38BDF8;font-size:18px}
-.bbtn{width:100%;padding:11px;border-radius:12px;border:0;background:rgba(255,255,255,.08);color:#fff;font-weight:600;margin-top:12px;cursor:pointer}
-.tcard.pop .bbtn,.grad-btn{background:var(--grad)}
-.pcard{background:var(--card);border:1px solid var(--brd);border-radius:18px;padding:20px;text-align:center;margin-bottom:14px}
-.ava{width:60px;height:60px;border-radius:50%;background:var(--grad);margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700}
-nav{background:rgba(19,22,32,.95);border-top:1px solid var(--brd);display:flex;padding:8px 0 12px}
-.nbtn{background:0;border:0;color:var(--mut);flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;cursor:pointer}
-.nbtn.act{color:#818CF8}.nico{font-size:19px}
+.mbar{padding:10px 18px;border-bottom:1px solid var(--brd);display:flex;justify-content:space-between;font-size:13px;cursor:pointer;background:#141417}
+.dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#22C55E;margin-right:8px}
+.chat{flex:1;padding:18px;display:flex;flex-direction:column;gap:14px;overflow-y:auto}
+.msg{max-width:88%;font-size:14px;line-height:1.5}
+.ai{color:#D4D4D8;align-self:flex-start}
+.ai-h{font-size:11px;font-weight:600;color:var(--mut);margin-bottom:3px;text-transform:uppercase}
+.usr{background:var(--h);border:1px solid var(--brd);padding:10px 14px;border-radius:12px;align-self:flex-end}
+.chips{padding:8px 18px;display:flex;gap:6px;overflow-x:auto}.chips::-webkit-scrollbar{display:none}
+.chip{background:0;border:1px solid var(--brd);color:var(--mut);padding:6px 11px;border-radius:8px;font-size:12px;white-space:nowrap;cursor:pointer}
+.inp{padding:10px 18px 16px;border-top:1px solid var(--brd)}
+.ibox{display:flex;gap:8px;background:var(--card);border:1px solid var(--brd);border-radius:12px;padding:6px 6px 6px 12px}
+.ibox input{flex:1;background:0;border:0;color:var(--txt);font-size:14px;outline:0}
+.sbtn{background:var(--txt);border:0;width:32px;height:32px;border-radius:8px;color:var(--bg);font-weight:700;cursor:pointer}
+.pad{padding:18px}.ttl{font-size:16px;font-weight:600;margin-bottom:4px}.sub{font-size:13px;color:var(--mut);margin-bottom:14px}
+.mc{background:var(--card);border:1px solid var(--brd);border-radius:12px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;cursor:pointer}
+.mc.sel{border-color:var(--txt);background:var(--h)}
+.mc h3{font-size:14px;margin-bottom:2px}.mc p{font-size:12px;color:var(--mut)}
+.tag{font-size:12px;color:var(--mut);background:var(--bg);padding:4px 8px;border-radius:6px;border:1px solid var(--brd)}
+.tc{background:var(--card);border:1px solid var(--brd);border-radius:12px;padding:15px;margin-bottom:10px}
+.ttop{display:flex;justify-content:space-between;margin-bottom:6px;font-weight:600;font-size:15px}
+.bbtn{width:100%;padding:10px;border-radius:8px;border:1px solid var(--brd);background:var(--h);color:var(--txt);font-size:13px;margin-top:10px;cursor:pointer}
+.wbtn{background:var(--txt);color:var(--bg);border:0;font-weight:600}
+nav{border-top:1px solid var(--brd);display:flex;padding:8px 0 12px;background:var(--bg)}
+.nbtn{background:0;border:0;color:var(--mut);flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;cursor:pointer}
+.nbtn.act{color:var(--txt)}
 </style>
 </head>
 <body>
-<div class="shell">
-<header>
-<div class="brand"><div class="logo">O</div><div><h1>OmniCore AI</h1><span>● Все нейросети онлайн</span></div></div>
-<button class="bal" onclick="tab('shop')"><span>⚡</span><span id="bal">500</span><span class="plus">+</span></button>
-</header>
+<div class="app">
+<header><div class="brand"><div class="mark">O</div><span>OmniCore</span></div><button class="bal" onclick="tab('shop')"><b id="bal">500</b><span style="color:var(--mut);font-size:11px">ток. +</span></button></header>
 <section id="t-chat" class="scr act">
-<div class="mbar" onclick="tab('models')"><div><span class="dot"></span><b id="mlbl">GPT-4o • Универсальный</b></div><span style="color:#818CF8">Сменить ▾</span></div>
-<div class="chat" id="cbox"><div class="msg ai">Привет! Я твой единый центр нейросетей.<br><br>Переключайся между <b>GPT-4o</b>, <b>Claude 3.5</b>, <b>Gemini</b> и <b>Midjourney</b> прямо в одном окне.</div></div>
-<div class="chips">
-<button class="chip" onclick="prm('Напиши код на Python для...')">💻 Написать код</button>
-<button class="chip" onclick="prm('Объясни простыми словами: ')">🧠 Объяснить тему</button>
-<button class="chip" onclick="prm('Придумай 5 идей для...')">💡 Идеи</button>
-</div>
-<div class="inp-area"><form class="ibox" id="cform"><input id="pinp" placeholder="Задайте вопрос нейросети..." autocomplete="off"><button class="sbtn">➤</button></form></div>
+<div class="mbar" onclick="tab('models')"><div><span class="dot"></span><b id="mlbl">GPT-4o</b></div><span style="color:var(--mut);font-size:12px">Изменить</span></div>
+<div class="chat" id="cbox"><div class="msg ai"><div class="ai-h">OmniCore</div>Выбери модель сверху и напиши задачу.</div></div>
+<div class="chips"><button class="chip" onclick="prm('Напиши скрипт на Python для ')">Написать код</button><button class="chip" onclick="prm('Разбери тему: ')">Разобрать тему</button><button class="chip" onclick="prm('Переведи на английский: ')">Перевод</button></div>
+<div class="inp"><form class="ibox" id="cform"><input id="pinp" placeholder="Сообщение..." autocomplete="off"><button class="sbtn">→</button></form></div>
 </section>
 <section id="t-models" class="scr pad">
-<h2 class="ttl">Каталог нейросетей</h2><p class="sub">Нажмите на модель для выбора</p>
-<div class="mcard sel" onclick="selM(this,'GPT-4o • Универсальный')"><div class="mleft"><div class="mico">🟢</div><div><h3>GPT-4o (OpenAI)</h3><p>Быстрый флагман для любых задач</p></div></div><div class="cost">5 ⚡</div></div>
-<div class="mcard" onclick="selM(this,'Claude 3.5 Sonnet • Код')"><div class="mleft"><div class="mico">🟠</div><div><h3>Claude 3.5 Sonnet</h3><p>Лучший для программирования и логики</p></div></div><div class="cost">6 ⚡</div></div>
-<div class="mcard" onclick="selM(this,'OpenAI o1 • Рассуждения')"><div class="mleft"><div class="mico">🟣</div><div><h3>OpenAI o1-mini</h3><p>Глубокий анализ и сложные задачи</p></div></div><div class="cost">8 ⚡</div></div>
-<div class="mcard" onclick="selM(this,'Gemini 1.5 Pro • Контекст')"><div class="mleft"><div class="mico">🔵</div><div><h3>Gemini 1.5 Pro</h3><p>Работа с большими документами</p></div></div><div class="cost">4 ⚡</div></div>
-<div class="mcard" onclick="selM(this,'Midjourney v6 • Картинки')"><div class="mleft"><div class="mico">🎨</div><div><h3>Midjourney v6</h3><p>Генерация изображений и артов</p></div></div><div class="cost">15 ⚡</div></div>
+<h2 class="ttl">Модели</h2><p class="sub">Переключение внутри диалога</p>
+<div class="mc sel" onclick="selM(this,'GPT-4o')"><div><h3>GPT-4o</h3><p>Универсальная модель OpenAI</p></div><span class="tag">5 ток.</span></div>
+<div class="mc" onclick="selM(this,'Claude 3.5 Sonnet')"><div><h3>Claude 3.5 Sonnet</h3><p>Код и сложные тексты</p></div><span class="tag">6 ток.</span></div>
+<div class="mc" onclick="selM(this,'OpenAI o1-mini')"><div><h3>OpenAI o1-mini</h3><p>Математика и логика</p></div><span class="tag">8 ток.</span></div>
+<div class="mc" onclick="selM(this,'Gemini 1.5 Pro')"><div><h3>Gemini 1.5 Pro</h3><p>Большие объемы текста</p></div><span class="tag">4 ток.</span></div>
+<div class="mc" onclick="selM(this,'Midjourney v6')"><div><h3>Midjourney v6</h3><p>Генерация изображений</p></div><span class="tag">15 ток.</span></div>
 </section>
 <section id="t-shop" class="scr pad">
-<h2 class="ttl">Пополнение энергии</h2><p class="sub">Оплата через СБП и карты РФ</p>
-<div class="tcard"><div class="ttop"><span>⚡ Start (500 ⚡)</span><span class="price">149 ₽</span></div><p style="font-size:13px;color:var(--mut)">Хватит на ~100 запросов к GPT-4o.</p><button class="bbtn" onclick="buy('Start',149)">Выбрать пакет</button></div>
-<div class="tcard pop"><div class="hit">🔥 ХИТ</div><div class="ttop"><span>⚡ Pro (1 800 ⚡)</span><span class="price">390 ₽</span></div><p style="font-size:13px;color:var(--mut)">+300 ⚡ бонусом. Доступ ко всем моделям.</p><button class="bbtn" onclick="buy('Pro',390)">Купить со скидкой</button></div>
-<div class="tcard"><div class="ttop"><span>⚡ Ultra (5 500 ⚡)</span><span class="price">990 ₽</span></div><p style="font-size:13px;color:var(--mut)">Максимальный запас для работы и учебы.</p><button class="bbtn" onclick="buy('Ultra',990)">Выбрать пакет</button></div>
+<h2 class="ttl">Баланс</h2><p class="sub">Оплата по СБП или картой</p>
+<div class="tc"><div class="ttop"><span>500 токенов</span><span>149 ₽</span></div><p style="font-size:12.5px;color:var(--mut)">Базовый пакет</p><button class="bbtn" onclick="buy('500 токенов',149)">Выбрать</button></div>
+<div class="tc" style="border-color:#52525B"><div class="ttop"><span>1 800 токенов</span><span>390 ₽</span></div><p style="font-size:12.5px;color:var(--mut)">Оптимальный (+300 бонусом)</p><button class="bbtn wbtn" onclick="buy('1800 токенов',390)">Пополнить</button></div>
+<div class="tc"><div class="ttop"><span>5 500 токенов</span><span>990 ₽</span></div><p style="font-size:12.5px;color:var(--mut)">Максимальный запас</p><button class="bbtn" onclick="buy('5500 токенов',990)">Выбрать</button></div>
 </section>
 <section id="t-prof" class="scr pad">
-<div class="pcard"><div class="ava" id="uava">U</div><h2 id="uname" style="font-size:18px;margin-bottom:4px">Пользователь</h2><p style="font-size:13px;color:var(--mut)">Баланс: <b style="color:#fff">500 ⚡</b></p></div>
-<div class="pcard" style="text-align:left"><h3 style="font-size:15px;margin-bottom:6px">🎁 Бонус за друзей</h3><p style="font-size:13px;color:var(--mut)">Получай <b>+250 ⚡</b> за каждого приглашенного друга.</p><button class="bbtn grad-btn" onclick="tg.showAlert('Ссылка скопирована!')">Скопировать ссылку</button></div>
+<div class="tc"><div style="font-size:12px;color:var(--mut)">Аккаунт</div><div id="uname" style="font-size:16px;font-weight:600;margin:4px 0 8px">Пользователь</div><div style="font-size:13px;color:var(--mut)">Баланс: <b style="color:var(--txt)">500 токенов</b></div></div>
+<div class="tc"><div style="font-size:14px;font-weight:600;margin-bottom:4px">Реферальная ссылка</div><p style="font-size:12.5px;color:var(--mut)">+250 токенов за каждого друга.</p><button class="bbtn wbtn" onclick="tg.showAlert('Ссылка скопирована')">Скопировать</button></div>
 </section>
 <nav>
-<button class="nbtn act" id="n-chat" onclick="tab('chat')"><span class="nico">💬</span><span>Чат</span></button>
-<button class="nbtn" id="n-models" onclick="tab('models')"><span class="nico">🧠</span><span>Модели</span></button>
-<button class="nbtn" id="n-shop" onclick="tab('shop')"><span class="nico">💎</span><span>Тарифы</span></button>
-<button class="nbtn" id="n-prof" onclick="tab('prof')"><span class="nico">👤</span><span>Профиль</span></button>
+<button class="nbtn act" id="n-chat" onclick="tab('chat')"><b>Чат</b></button>
+<button class="nbtn" id="n-models" onclick="tab('models')"><b>Модели</b></button>
+<button class="nbtn" id="n-shop" onclick="tab('shop')"><b>Баланс</b></button>
+<button class="nbtn" id="n-prof" onclick="tab('prof')"><b>Профиль</b></button>
 </nav>
 </div>
 <script>
-const tg=window.Telegram.WebApp;tg.expand();tg.setHeaderColor('#090A0F');tg.setBackgroundColor('#090A0F');
-if(tg.initDataUnsafe?.user){const u=tg.initDataUnsafe.user;document.getElementById('uname').textContent=u.first_name;document.getElementById('uava').textContent=u.first_name[0].toUpperCase()}
+const tg=window.Telegram.WebApp;tg.expand();tg.setHeaderColor('#111113');tg.setBackgroundColor('#111113');
+if(tg.initDataUnsafe?.user)document.getElementById('uname').textContent=tg.initDataUnsafe.user.first_name;
 function tab(n){document.querySelectorAll('.scr,.nbtn').forEach(e=>e.classList.remove('act'));document.getElementById('t-'+n).classList.add('act');document.getElementById('n-'+n).classList.add('act')}
+function selM(el,l){document.querySelectorAll('.mc').forEach(c=>c.classList.remove('sel'));el.classList.add('sel');document.getElementById('mlbl').textContent=l;tab('chat')}
+function prm(t){const i=document.getElementById('pinp');i.value=t;i.focus()}
+function buy(n,p){tg.showAlert(`Оплата: ${n} (${p} ₽)`)}
+document.getElementById('cform').onsubmit=e=>{e.preventDefault();const i=document.getElementById('pinp'),b=document.getElementById('cbox'),t=i.value.trim();if(!t)return;b.innerHTML+=`<div class="msg usr">${t}</div>`;i.value='';b.scrollTop=b.scrollHeight;setTimeout(()=>{const m=document.getElementById('mlbl').textContent;b.innerHTML+=`<div class="msg ai"><div class="ai-h">${m}</div>Тестовый ответ. Бэкенд готов к подключению.</div>`;b.scrollTop=b.scrollHeight},350)};
+</script>
+</body>
+</html>
